@@ -375,13 +375,11 @@ export const contactPage = defineType({
     { name: 'details', title: 'Your details', description: 'How clients can reach you, shown beside the form.', options: { columns: 2 } },
     { name: 'form', title: 'Enquiry form', description: 'The form clients fill in. New enquiries arrive in your Inbox and by email.' },
     { name: 'calls', title: 'Calls', description: 'Clients can book a call with you on the enquiry form. It only offers hours your calendar has free, and each call takes up one hour on your calendar.' },
-    { name: 'faq', title: 'Questions', description: 'The common questions at the bottom of the page.' },
   ],
   fields: [
     ...heroFields('[Let’s talk about', 'your next move.]', '[Tell prospective clients what happens after they get in touch, and how quickly you reply.]'),
     s('email', 'Email', { fieldset: 'details', placeholder: '[hello@yourdomain.com]' }),
     s('phone', 'Phone', { fieldset: 'details', placeholder: '[+00 0000 000000]' }),
-    t('address', 'Office / base address', 2, { fieldset: 'details', placeholder: '[City, Postcode]' }),
     s('hours', 'Hours', { fieldset: 'details', placeholder: '[Mon to Fri, 9:00 to 18:00]' }),
     s('formTitle', 'Form heading', { fieldset: 'form', placeholder: 'Start a project' }),
     defineField({ name: 'services', title: 'Services in the drop-down', type: 'array', of: [defineArrayMember({ type: 'string' })], options: { layout: 'tags' }, fieldset: 'form', description: 'Type one and press Enter.' }),
@@ -407,8 +405,6 @@ export const contactPage = defineType({
       fieldset: 'calls',
       options: { list: CALL_WEEKS.map((w) => ({ value: w, title: w === 1 ? '1 week' : `${w} weeks` })), layout: 'radio', direction: 'horizontal' },
     }),
-    s('faqTitle', 'Heading', { fieldset: 'faq', placeholder: '[Common questions from new clients.]' }),
-    defineField({ name: 'faqs', title: 'Questions', type: 'array', of: [faq], fieldset: 'faq', placeholder: 'No questions yet. Add your first one below.' }),
   ],
   preview: { prepare: () => ({ title: 'Contact page' }) },
 });
