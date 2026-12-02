@@ -312,13 +312,12 @@ export const processStep = defineType({
   ...page,
   fieldsets: [
     { name: 'step', title: 'The step', description: 'What happens at this stage.' },
-    { name: 'when', title: 'Order & timing', options: { columns: 2 } },
+    { name: 'when', title: 'Order' },
   ],
   fields: [
     s('title', 'Step name', { fieldset: 'step', placeholder: 'e.g. Discovery call', validation: (r) => r.required() }),
     t('description', 'Description', 5, { fieldset: 'step', placeholder: 'What happens in this step, and what the client is involved in.' }),
     defineField({ name: 'order', title: 'Position', type: 'number', description: '1 = first step.', fieldset: 'when', validation: (r) => r.required().min(1) }),
-    s('duration', 'Duration', { fieldset: 'when', placeholder: 'e.g. 1 to 2 days' }),
     defineField({
       name: 'outputs',
       title: 'What the client gets',
@@ -330,8 +329,8 @@ export const processStep = defineType({
   ],
   orderings: [{ title: 'Position', name: 'pos', by: [{ field: 'order', direction: 'asc' }] }],
   preview: {
-    select: { title: 'title', order: 'order', duration: 'duration' },
-    prepare: ({ title, order, duration }) => ({ title: `${order ? String(order).padStart(2, '0') + ' · ' : ''}${title || 'Step'}`, subtitle: duration }),
+    select: { title: 'title', order: 'order' },
+    prepare: ({ title, order }) => ({ title: `${order ? String(order).padStart(2, '0') + ' · ' : ''}${title || 'Step'}` }),
   },
 });
 

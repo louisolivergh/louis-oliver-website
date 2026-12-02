@@ -12,7 +12,7 @@ export default async function ProcessPage() {
   const page = p || {};
   const list = (steps || []).length
     ? steps
-    : [{ _id: 'p', title: '[Step name]', duration: '[Typical duration]', description: '[Describe what happens in this step, what the client is involved in, and what is delivered at the end of it.]', outputs: ['[Output]', '[Output]'] }];
+    : [{ _id: 'p', title: '[Step name]', description: '[Describe what happens in this step, what the client is involved in, and what is delivered at the end of it.]', outputs: ['[Output]', '[Output]'] }];
   const faqs = pick(page.faqs, [1, 2, 3].map((n) => ({ question: `[Frequently asked question ${n}?]`, answer: '[Answer to the question. Keep it clear and reassuring.]' })));
 
   return (
@@ -30,7 +30,6 @@ export default async function ProcessPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <span className="step-big">{two(i + 1)}</span>
               <h2 className="display" style={{ margin: 0, fontSize: 'clamp(28px, 3vw, 40px)', fontWeight: 600 }}>{s.title}</h2>
-              {s.duration ? <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--muted)' }}>{s.duration}</span> : null}
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 24, paddingTop: 12 }}>
               {s.description ? <p className="body pre" style={{ fontSize: 18 }}>{s.description}</p> : null}
